@@ -271,4 +271,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoulderRespawn
   ShowTopMostFoldoutHeaderGroup: 1
-  fallThreshold: -10
+  fallThreshold: -15
