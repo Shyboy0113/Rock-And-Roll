@@ -49,10 +49,30 @@ public class PlayerController : NetworkBehaviour
                 SetKeyHeldServerRpc(i, true);
             else if (Input.GetKeyUp(KeyTable[i]))
                 SetKeyHeldServerRpc(i, false);
+
+            // 누르고 있는 동안 내 카메라 기준 방향을 계속 갱신 (회전한 카메라를 따라감)
+            if (Input.GetKey(KeyTable[i]))
+                SendKeyDirectionServerRpc(i, CameraRelativeDirection(i));
         }
 
         if (Input.GetKeyDown(KeyCode.Space))
             SendJumpServerRpc();
+
+        // ===== 공용 안전장치: R키로 마지막 체크포인트(세이브 포인트)로 즉시 복귀 =====
+        if (Input.GetKeyDown(KeyCode.R))
+            RespawnToCheckpointServerRpc();
+
+        // ===== 디버그: 넘버패드 1=Force, 2=Rotation =====
+        if (Input.GetKeyDown(KeyCode.Keypad1))
+            SetPushModeServerRpc(1);
+        else if (Input.GetKeyDown(KeyCode.Keypad2))
+            SetPushModeServerRpc(2);
+
+        // ===== 디버그: 넘버패드 6/7로 바위 스타일 교체 =====
+        if (Input.GetKeyDown(KeyCode.Keypad6))
+            SwapBoulderServerRpc(0); // 울퉁불퉁 바위
+        else if (Input.GetKeyDown(KeyCode.Keypad7))
+            SwapBoulderServerRpc(1); // 공
     }
 
     [ServerRpc]
@@ -61,10 +81,61 @@ public class PlayerController : NetworkBehaviour
         FindCurrentBoulder()?.SetKeyHeld(keyIndex, held);
     }
 
+    // 내 카메라의 수평 방향을 기준으로 W/A/S/D에 해당하는 월드 방향 계산
+    Vector3 CameraRelativeDirection(int keyIndex)
+    {
+        var cam = Camera.main;
+        Vector3 fwd = cam != null ? cam.transform.forward : Vector3.forward;
+        Vector3 right = cam != null ? cam.transform.right : Vector3.right;
+        fwd.y = 0f;
+        right.y = 0f;
+        fwd = fwd.sqrMagnitude > 0.0001f ? fwd.normalized : Vector3.forward;
+        right = right.sqrMagnitude > 0.0001f ? right.normalized : Vector3.right;
+
+        switch (keyIndex)
+        {
+            case 0: return -fwd;   // W
+            case 1: return right;  // A
+            case 2: return fwd;    // S
+            case 3: return -right; // D
+            default: return Vector3.forward;
+        }
+    }
+
+    [ServerRpc]
+    void SendKeyDirectionServerRpc(int keyIndex, Vector3 worldDir)
+    {
+        FindCurrentBoulder()?.SetKeyDirection(keyIndex, worldDir);
+    }
+
     [ServerRpc]
     void SendJumpServerRpc()
     {
         FindCurrentBoulder()?.ReceiveJumpInput();
+    }
+
+    [ServerRpc]
+    void RespawnToCheckpointServerRpc()
+    {
+        var boulder = FindCurrentBoulder();
+        if (boulder == null) return;
+        ((MonoBehaviour)boulder).GetComponent<BoulderRespawn>()?.Respawn();
+    }
+
+    [ServerRpc]
+    void SetPushModeServerRpc(int mode)
+    {
+        FindCurrentBoulder()?.SetPushMode(mode);
+    }
+
+    [ServerRpc]
+    void SwapBoulderServerRpc(int boulderType)
+    {
+        var boulder = FindCurrentBoulder();
+        if (boulder == null || BoulderSwapper.Instance == null) return;
+
+        Vector3 pos = ((MonoBehaviour)boulder).transform.position;
+        BoulderSwapper.Instance.SwapBoulder(boulderType, pos);
     }
 
     IRollable FindCurrentBoulder()
