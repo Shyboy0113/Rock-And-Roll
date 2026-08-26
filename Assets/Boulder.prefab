@@ -35,8 +35,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.29, y: 0.063, z: -1.47}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -185,10 +185,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoulderRoller
   ShowTopMostFoldoutHeaderGroup: 1
-  hitForce: 1
+  pushForce: 15
   hitOffset: 0.5
   hitDepth: 0.5
   jumpForce: 5
+  jumpCooldown: 0.5
   airPushForce: 0.5
   centerOfMassOffset: {x: 0, y: 0.17, z: 0}
 --- !u!135 &4571897787592154967
