@@ -18,7 +18,7 @@
 
 ---
 
-### Task A: 체크포인트 통과 시 키 재배정 연동
+### Task 1: 체크포인트 통과 시 키 재배정 연동
 
 **Files:**
 - Modify: `Assets/Scripts/KeyAssigner.cs`
@@ -96,7 +96,7 @@ git commit -m "feat: reshuffle player keys on checkpoint pass"
 
 ---
 
-### Task B: 카메라가 바위를 항상 바라보도록 개선
+### Task 2: 카메라가 바위를 항상 바라보도록 개선
 
 **Files:**
 - Modify: `Assets/Scripts/CameraFollow.cs`
@@ -182,7 +182,7 @@ git commit -m "feat: camera looks at boulder for steep vertical terrain"
 
 ---
 
-### Task C: 경사면 마찰 물리 재질(PhysicMaterial) 제작 및 적용
+### Task 3: 경사면 마찰 물리 재질(PhysicMaterial) 제작 및 적용
 
 **Files:**
 - Create: `Assets/Settings/BoulderSlope.physicMaterial` (Unity PhysicMaterial 애셋)
@@ -220,7 +220,7 @@ git commit -m "feat: add tunable slope friction material for boulder/sphere"
 
 ---
 
-### Task D: 검증용 산악 지형 세그먼트 1개 그레이박스 제작
+### Task 4: 검증용 산악 지형 세그먼트 1개 그레이박스 제작
 
 **Files:**
 - Modify: `Assets/Scenes/Game.unity` (Unity Terrain 지형 + 체크포인트 + 임시 GoalZone 배치)
@@ -262,7 +262,7 @@ git commit -m "feat: build first vertical-slice mountain segment"
 
 ---
 
-### Task E: 로컬 4인 플레이테스트로 핵심 재미 검증 (Go/No-Go 게이트)
+### Task 5: 로컬 4인 플레이테스트로 핵심 재미 검증 (Go/No-Go 게이트)
 
 **Files:**
 - 없음 (플레이 검증 및 필요 시 Task C 값 재조정)
